@@ -6,6 +6,9 @@
 **Registry entry:** registered in the W3C DID Extensions registry ([w3c/did-extensions#735](https://github.com/w3c/did-extensions/pull/735))
 **Resolver driver:** https://api.cari.global/1.0/identifiers/ (W3C DID Resolution HTTP(S) Binding)
 **Maintainer:** Kenroy George, Cari Global (https://cari.global), contact: hello@cari.global
+**License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Copyright © 2026 Cari Global. No trademark rights in the "Cari" name are granted by this specification.
+
+This specification defines syntax, CRUD operations, and both **Security Considerations** (section 4) and **Privacy Considerations** (section 5).
 
 ## 1. Introduction
 
@@ -66,31 +69,8 @@ The response is a DID Resolution Result
 `didDocumentMetadata`, and `didResolutionMetadata`. Errors use the registered
 `invalidDid` and `notFound` codes.
 
-**Example DID document** (resolving `did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779`):
-
-```json
-{
-  "@context": [
-    "https://www.w3.org/ns/did/v1",
-    "https://w3id.org/security/suites/ed25519-2020/v1"
-  ],
-  "id": "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779",
-  "verificationMethod": [
-    {
-      "id": "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779#key-1",
-      "type": "Ed25519VerificationKey2020",
-      "controller": "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779",
-      "publicKeyMultibase": "z6MkfExampleEd25519PublicKeyMultibaseValue"
-    }
-  ],
-  "assertionMethod": [
-    "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779#key-1"
-  ],
-  "authentication": [
-    "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779#key-1"
-  ]
-}
-```
+A full example of a resolved DID document is in
+[Appendix A](#appendix-a-example-did-document).
 
 A `did:web` issuer document is additionally published at
 `https://api.cari.global/.well-known/did.json` for verifiers that do not
@@ -174,3 +154,31 @@ This specification is published under the
 The `did:cari` method and its reference implementation may be used by any party
 under those terms. No trademark rights in the "Cari" name are granted by this
 specification.
+
+## Appendix A. Example DID Document
+
+Resolving `did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779`:
+
+```json
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/ed25519-2020/v1"
+  ],
+  "id": "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779",
+  "verificationMethod": [
+    {
+      "id": "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779#key-1",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779",
+      "publicKeyMultibase": "z6MkfExampleEd25519PublicKeyMultibaseValue"
+    }
+  ],
+  "assertionMethod": [
+    "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779#key-1"
+  ],
+  "authentication": [
+    "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779#key-1"
+  ]
+}
+```
