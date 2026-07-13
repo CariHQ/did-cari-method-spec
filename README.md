@@ -3,9 +3,9 @@
 **Status:** Draft
 **Version:** 0.1.0
 **Method name:** `cari`
-**Registry entry:** pending (W3C DID Extensions)
+**Registry entry:** registered in the W3C DID Extensions registry ([w3c/did-extensions#735](https://github.com/w3c/did-extensions/pull/735))
 **Resolver driver:** https://api.cari.global/1.0/identifiers/ (W3C DID Resolution HTTP(S) Binding)
-**Maintainer:** Cari Global (https://cari.global), contact: sales@cari.global
+**Maintainer:** Kenroy George, Cari Global (https://cari.global), contact: hello@cari.global
 
 ## 1. Introduction
 
@@ -66,6 +66,32 @@ The response is a DID Resolution Result
 `didDocumentMetadata`, and `didResolutionMetadata`. Errors use the registered
 `invalidDid` and `notFound` codes.
 
+**Example DID document** (resolving `did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779`):
+
+```json
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/ed25519-2020/v1"
+  ],
+  "id": "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779",
+  "verificationMethod": [
+    {
+      "id": "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779#key-1",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779",
+      "publicKeyMultibase": "z6MkfExampleEd25519PublicKeyMultibaseValue"
+    }
+  ],
+  "assertionMethod": [
+    "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779#key-1"
+  ],
+  "authentication": [
+    "did:cari:issuer:1af01566-bfb1-46ac-b890-0fce21545779#key-1"
+  ]
+}
+```
+
 A `did:web` issuer document is additionally published at
 `https://api.cari.global/.well-known/did.json` for verifiers that do not
 consume `did:cari` directly.
@@ -125,3 +151,26 @@ The registry and resolver are implemented with [Veramo](https://veramo.io)
 (custom `CariDIDProvider`) inside the Cari platform backend. The resolution
 endpoint, `did:web` document, and credential issue/verify APIs are live at
 `https://api.cari.global`.
+
+## 8. Verifiable Data Registry
+
+The verifiable data registry for `did:cari` is the Cari platform DID registry:
+a database-backed registry internal to the Cari backend, served over the W3C
+DID Resolution HTTP(S) Binding at `https://api.cari.global/1.0/identifiers/`.
+There is no distributed ledger. The registry operator (Cari Global) is the
+root of trust for resolution, which is consistent with the method's purpose of
+institutional credential exchange, where the platform operator is already
+trusted by both issuer and verifier.
+
+## 9. Contact
+
+- Maintainer: Kenroy George, Cari Global, https://cari.global
+- Contact email: hello@cari.global
+
+## 10. License
+
+This specification is published under the
+[Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+The `did:cari` method and its reference implementation may be used by any party
+under those terms. No trademark rights in the "Cari" name are granted by this
+specification.
